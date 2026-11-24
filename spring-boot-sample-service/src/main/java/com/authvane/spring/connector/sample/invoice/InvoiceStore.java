@@ -1,6 +1,6 @@
-package com.brehon.spring.connector.sample.invoice;
+package com.authvane.spring.connector.sample.invoice;
 
-import com.brehon.spring.connector.annotation.DeclaredPermission;
+import com.authvane.spring.connector.annotation.DeclaredPermission;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

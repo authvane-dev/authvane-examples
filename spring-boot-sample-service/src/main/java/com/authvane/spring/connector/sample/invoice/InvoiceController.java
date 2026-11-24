@@ -1,9 +1,9 @@
-package com.brehon.spring.connector.sample.invoice;
+package com.authvane.spring.connector.sample.invoice;
 
-import com.brehon.spring.connector.annotation.AppPermission;
-import com.brehon.spring.connector.annotation.PermissionGroup;
-import com.brehon.spring.connector.permission.BrehonPermissions;
-import com.brehon.spring.connector.security.BrehonPrincipal;
+import com.authvane.spring.connector.annotation.AppPermission;
+import com.authvane.spring.connector.annotation.PermissionGroup;
+import com.authvane.spring.connector.permission.AuthvanePermissions;
+import com.authvane.spring.connector.security.AuthvanePrincipal;
 import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.util.List;
@@ -28,22 +28,22 @@ public class InvoiceController {
     private static final BigDecimal LARGE_AMOUNT_THRESHOLD = new BigDecimal("10000");
 
     private final InvoiceStore store;
-    private final BrehonPermissions brehonPermissions;
+    private final AuthvanePermissions authvanePermissions;
 
-    public InvoiceController(InvoiceStore store, BrehonPermissions brehonPermissions) {
+    public InvoiceController(InvoiceStore store, AuthvanePermissions authvanePermissions) {
         this.store = store;
-        this.brehonPermissions = brehonPermissions;
+        this.authvanePermissions = authvanePermissions;
     }
 
     @GetMapping
     @AppPermission(value = "invoice:read", description = "List and view invoices")
-    public List<Invoice> list(@AuthenticationPrincipal BrehonPrincipal principal) {
+    public List<Invoice> list(@AuthenticationPrincipal AuthvanePrincipal principal) {
         return store.list(principal.tenantId());
     }
 
     @GetMapping("/{id}")
     @AppPermission("invoice:read")
-    public ResponseEntity<Invoice> get(@PathVariable("id") UUID id, @AuthenticationPrincipal BrehonPrincipal principal) {
+    public ResponseEntity<Invoice> get(@PathVariable("id") UUID id, @AuthenticationPrincipal AuthvanePrincipal principal) {
         return store.find(principal.tenantId(), id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -51,7 +51,7 @@ public class InvoiceController {
 
     @GetMapping(value = "/export", produces = "text/csv")
     @AppPermission(value = "invoice:export", description = "Export invoices as CSV")
-    public String export(@AuthenticationPrincipal BrehonPrincipal principal) {
+    public String export(@AuthenticationPrincipal AuthvanePrincipal principal) {
         List<Invoice> invoices = store.list(principal.tenantId());
         StringBuilder csv = new StringBuilder("id,number,amount,approved\n");
         for (Invoice inv : invoices) {
@@ -66,27 +66,27 @@ public class InvoiceController {
     @PostMapping
     @AppPermission(value = "invoice:create", description = "Create invoices")
     public ResponseEntity<Invoice> create(
-            @Valid @RequestBody CreateInvoiceRequest request, @AuthenticationPrincipal BrehonPrincipal principal) {
+            @Valid @RequestBody CreateInvoiceRequest request, @AuthenticationPrincipal AuthvanePrincipal principal) {
         Invoice invoice = store.create(principal.tenantId(), principal.userId(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(invoice);
     }
 
     @DeleteMapping("/{id}")
     @AppPermission(value = "invoice:delete", description = "Delete invoices")
-    public ResponseEntity<Void> delete(@PathVariable("id") UUID id, @AuthenticationPrincipal BrehonPrincipal principal) {
+    public ResponseEntity<Void> delete(@PathVariable("id") UUID id, @AuthenticationPrincipal AuthvanePrincipal principal) {
         boolean deleted = store.delete(principal.tenantId(), id);
         return deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 
     @PostMapping("/{id}/approve")
     @AppPermission(value = "invoice:approve", description = "Approve invoices")
-    public ResponseEntity<Invoice> approve(@PathVariable("id") UUID id, @AuthenticationPrincipal BrehonPrincipal principal) {
+    public ResponseEntity<Invoice> approve(@PathVariable("id") UUID id, @AuthenticationPrincipal AuthvanePrincipal principal) {
         Optional<Invoice> existing = store.find(principal.tenantId(), id);
         if (existing.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
         if (existing.get().amount().compareTo(LARGE_AMOUNT_THRESHOLD) > 0) {
-            brehonPermissions.require("invoice:approve-large");
+            authvanePermissions.require("invoice:approve-large");
         }
         return store.approve(principal.tenantId(), id)
                 .map(ResponseEntity::ok)

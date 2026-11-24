@@ -1,4 +1,4 @@
-package com.brehon.spring.connector.sample.invoice;
+package com.authvane.spring.connector.sample.invoice;
 
 import java.math.BigDecimal;
 import java.util.UUID;

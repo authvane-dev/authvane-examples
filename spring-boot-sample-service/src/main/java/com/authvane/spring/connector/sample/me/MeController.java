@@ -1,7 +1,7 @@
-package com.brehon.spring.connector.sample.me;
+package com.authvane.spring.connector.sample.me;
 
-import com.brehon.spring.connector.annotation.AuthenticatedOnly;
-import com.brehon.spring.connector.security.BrehonPrincipal;
+import com.authvane.spring.connector.annotation.AuthenticatedOnly;
+import com.authvane.spring.connector.security.AuthvanePrincipal;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,7 +11,7 @@ public class MeController {
 
     @GetMapping("/me")
     @AuthenticatedOnly
-    public BrehonPrincipal me(@AuthenticationPrincipal BrehonPrincipal principal) {
+    public AuthvanePrincipal me(@AuthenticationPrincipal AuthvanePrincipal principal) {
         return principal;
     }
 }

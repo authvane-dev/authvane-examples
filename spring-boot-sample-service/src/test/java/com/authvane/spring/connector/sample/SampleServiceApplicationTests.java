@@ -1,20 +1,20 @@
-package com.brehon.spring.connector.sample;
+package com.authvane.spring.connector.sample;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.brehon.spring.connector.catalog.PermissionCatalog;
-import com.brehon.spring.connector.catalog.PermissionCatalogHolder;
-import com.brehon.spring.connector.catalog.PermissionDefinition;
+import com.authvane.spring.connector.catalog.PermissionCatalog;
+import com.authvane.spring.connector.catalog.PermissionCatalogHolder;
+import com.authvane.spring.connector.catalog.PermissionDefinition;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest(properties = {
-        "brehon.connector.base-url=http://127.0.0.1:1",
-        "brehon.connector.app-slug=acme",
-        "brehon.connector.client-id=test",
-        "brehon.connector.client-secret=test",
-        "brehon.connector.permission-sync.enabled=false"
+        "authvane.connector.base-url=http://127.0.0.1:1",
+        "authvane.connector.app-slug=acme",
+        "authvane.connector.client-id=test",
+        "authvane.connector.client-secret=test",
+        "authvane.connector.permission-sync.enabled=false"
 })
 class SampleServiceApplicationTests {
 

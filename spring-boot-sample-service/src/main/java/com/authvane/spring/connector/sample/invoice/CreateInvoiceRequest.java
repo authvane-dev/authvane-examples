@@ -1,4 +1,4 @@
-package com.brehon.spring.connector.sample.invoice;
+package com.authvane.spring.connector.sample.invoice;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

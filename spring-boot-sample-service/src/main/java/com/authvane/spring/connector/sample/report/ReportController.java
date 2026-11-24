@@ -1,9 +1,9 @@
-package com.brehon.spring.connector.sample.report;
+package com.authvane.spring.connector.sample.report;
 
-import com.brehon.spring.connector.annotation.AppPermission;
-import com.brehon.spring.connector.security.BrehonPrincipal;
-import com.brehon.spring.connector.sample.invoice.Invoice;
-import com.brehon.spring.connector.sample.invoice.InvoiceStore;
+import com.authvane.spring.connector.annotation.AppPermission;
+import com.authvane.spring.connector.security.AuthvanePrincipal;
+import com.authvane.spring.connector.sample.invoice.Invoice;
+import com.authvane.spring.connector.sample.invoice.InvoiceStore;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -25,7 +25,7 @@ public class ReportController {
     public record ReportSummary(int count, BigDecimal totalAmount) {}
 
     @GetMapping("/summary")
-    public ReportSummary summary(@AuthenticationPrincipal BrehonPrincipal principal) {
+    public ReportSummary summary(@AuthenticationPrincipal AuthvanePrincipal principal) {
         List<Invoice> invoices = store.list(principal.tenantId());
         BigDecimal total = invoices.stream()
                 .map(Invoice::amount)

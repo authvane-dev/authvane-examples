@@ -1,6 +1,6 @@
-package com.brehon.spring.connector.sample.config;
+package com.authvane.spring.connector.sample.config;
 
-import com.brehon.spring.connector.security.BrehonSecurityConfigurer;
+import com.authvane.spring.connector.security.AuthvaneSecurityConfigurer;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +15,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain sampleSecurityFilterChain(HttpSecurity http, BrehonSecurityConfigurer configurer)
+    SecurityFilterChain sampleSecurityFilterChain(HttpSecurity http, AuthvaneSecurityConfigurer configurer)
             throws Exception {
         http.cors(Customizer.withDefaults());
         return configurer.apply(http).build();
