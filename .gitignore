@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+
+# Environment files
+.env
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Maven / Java
+target/
