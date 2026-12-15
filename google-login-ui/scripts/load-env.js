@@ -38,6 +38,7 @@ export const environment = {
 };
 `;
 
+fs.mkdirSync(path.dirname(targetDevEnvPath), { recursive: true });
 fs.writeFileSync(targetDevEnvPath, generateEnvFile(false));
 fs.writeFileSync(targetProdEnvPath, generateEnvFile(true));
 console.log('Environment files synchronized from .env:', config);

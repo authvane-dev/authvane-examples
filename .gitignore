@@ -5,9 +5,15 @@
 .env
 
 # Node / Angular
+# Generated from .env by scripts/load-env.js before start and build
+*/src/environments/environment*.ts
 node_modules/
 dist/
 .angular/
 
 # Maven / Java
 target/
+
+# Personal agent instructions
+CLAUDE.local.md
+GEMINI.md

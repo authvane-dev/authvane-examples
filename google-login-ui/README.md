@@ -17,6 +17,8 @@ cp .env.example .env
 | `TENANT_SLUG` | Target tenant slug (must have self-registration enabled for first-time Google users) |
 | `CLIENT_ID` | Public client ID configured in Authvane |
 
+`npm start` and `npm run build` generate `src/environments/environment.ts` and `environment.development.ts` from `.env` through `scripts/load-env.js`. These generated files are not committed; do not edit them by hand.
+
 ## Run Locally
 
 ```bash

@@ -52,7 +52,7 @@ Built with:
 
 ## Configuration & Environment Variables
 
-Environment variables can be inspected in `.env` / `.env.example` and configured in `src/environments/environment.ts`:
+Copy `.env.example` to `.env` and set your values there. `npm start` and `npm run build` generate `src/environments/environment.ts` and `environment.development.ts` from `.env` through `scripts/load-env.js`. These generated files are not committed; do not edit them by hand.
 
 | Property | Default | Description |
 |---|---|---|
