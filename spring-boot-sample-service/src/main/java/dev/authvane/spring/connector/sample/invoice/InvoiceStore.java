@@ -1,6 +1,6 @@
-package com.authvane.spring.connector.sample.invoice;
+package dev.authvane.spring.connector.sample.invoice;
 
-import com.authvane.spring.connector.annotation.DeclaredPermission;
+import dev.authvane.spring.connector.annotation.DeclaredPermission;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

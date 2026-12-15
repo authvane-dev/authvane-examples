@@ -1,9 +1,9 @@
-package com.authvane.spring.connector.sample.invoice;
+package dev.authvane.spring.connector.sample.invoice;
 
-import com.authvane.spring.connector.annotation.AppPermission;
-import com.authvane.spring.connector.annotation.PermissionGroup;
-import com.authvane.spring.connector.permission.AuthvanePermissions;
-import com.authvane.spring.connector.security.AuthvanePrincipal;
+import dev.authvane.spring.connector.annotation.AppPermission;
+import dev.authvane.spring.connector.annotation.PermissionGroup;
+import dev.authvane.spring.connector.permission.AuthvanePermissions;
+import dev.authvane.spring.connector.security.AuthvanePrincipal;
 import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.util.List;

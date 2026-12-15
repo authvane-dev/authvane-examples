@@ -17,4 +17,4 @@ authvane:
 
 logging:
   level:
-    com.authvane.spring.connector: ${LOGGING_LEVEL_COM_AUTHVANE_SPRING_CONNECTOR}
+    dev.authvane.spring.connector: ${LOGGING_LEVEL_DEV_AUTHVANE_SPRING_CONNECTOR}

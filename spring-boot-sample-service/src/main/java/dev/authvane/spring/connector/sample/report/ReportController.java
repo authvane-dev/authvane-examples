@@ -1,9 +1,9 @@
-package com.authvane.spring.connector.sample.report;
+package dev.authvane.spring.connector.sample.report;
 
-import com.authvane.spring.connector.annotation.AppPermission;
-import com.authvane.spring.connector.security.AuthvanePrincipal;
-import com.authvane.spring.connector.sample.invoice.Invoice;
-import com.authvane.spring.connector.sample.invoice.InvoiceStore;
+import dev.authvane.spring.connector.annotation.AppPermission;
+import dev.authvane.spring.connector.security.AuthvanePrincipal;
+import dev.authvane.spring.connector.sample.invoice.Invoice;
+import dev.authvane.spring.connector.sample.invoice.InvoiceStore;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

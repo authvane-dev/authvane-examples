@@ -8,7 +8,7 @@ A sample invoice management resource server built with Spring Boot 4.1 (Java 21)
 - Programmatic permission checks via `@DeclaredPermission` and `AuthvanePermissions` (requiring `invoice:approve-large` for amounts above 10,000).
 - Tenant isolation using `AuthvanePrincipal#tenantId()`.
 
-The connector dependency (`io.github.gunerkaanalkim.authvane:authvane-connector-spring-boot-starter:0.1.0`) is resolved directly from Maven Central.
+The connector dependency (`dev.authvane:authvane-connector-spring-boot-starter:0.2.0`) is resolved directly from Maven Central.
 
 ---
 
@@ -35,7 +35,7 @@ cp .env.example .env
 | `AUTHVANE_APP_SLUG` | `acme` | Slug of the Authvane application property |
 | `AUTHVANE_CLIENT_ID` | `cl_...` | Confidential client ID registered in Authvane |
 | `AUTHVANE_CLIENT_SECRET` | `...` | Confidential client secret |
-| `LOGGING_LEVEL_COM_AUTHVANE_SPRING_CONNECTOR` | `DEBUG` | Log level for the Authvane connector package |
+| `LOGGING_LEVEL_DEV_AUTHVANE_SPRING_CONNECTOR` | `DEBUG` | Log level for the Authvane connector package |
 
 ---
 
@@ -54,7 +54,7 @@ AUTHVANE_BASE_URL=http://localhost:8080 \
 AUTHVANE_APP_SLUG=acme \
 AUTHVANE_CLIENT_ID=<client-id> \
 AUTHVANE_CLIENT_SECRET=<client-secret> \
-LOGGING_LEVEL_COM_AUTHVANE_SPRING_CONNECTOR=INFO \
+LOGGING_LEVEL_DEV_AUTHVANE_SPRING_CONNECTOR=INFO \
 ./mvnw spring-boot:run
 ```
 

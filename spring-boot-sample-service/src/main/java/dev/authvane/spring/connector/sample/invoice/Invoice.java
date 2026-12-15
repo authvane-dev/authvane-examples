@@ -1,4 +1,4 @@
-package com.authvane.spring.connector.sample.invoice;
+package dev.authvane.spring.connector.sample.invoice;
 
 import java.math.BigDecimal;
 import java.util.UUID;

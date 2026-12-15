@@ -1,6 +1,6 @@
-package com.authvane.spring.connector.sample.config;
+package dev.authvane.spring.connector.sample.config;
 
-import com.authvane.spring.connector.security.AuthvaneSecurityConfigurer;
+import dev.authvane.spring.connector.security.AuthvaneSecurityConfigurer;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

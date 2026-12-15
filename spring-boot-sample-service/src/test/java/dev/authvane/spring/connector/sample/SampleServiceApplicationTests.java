@@ -1,10 +1,10 @@
-package com.authvane.spring.connector.sample;
+package dev.authvane.spring.connector.sample;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.authvane.spring.connector.catalog.PermissionCatalog;
-import com.authvane.spring.connector.catalog.PermissionCatalogHolder;
-import com.authvane.spring.connector.catalog.PermissionDefinition;
+import dev.authvane.spring.connector.catalog.PermissionCatalog;
+import dev.authvane.spring.connector.catalog.PermissionCatalogHolder;
+import dev.authvane.spring.connector.catalog.PermissionDefinition;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
