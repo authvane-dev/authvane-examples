@@ -54,7 +54,7 @@ import { environment } from '../../../../environments/environment';
             </div>
             <app-card-title>Register user account</app-card-title>
             <app-card-description>
-              Creates a tenant user account via UAA for application <code class="font-mono text-primary font-semibold">{{ appSlug }}</code>.
+              Creates a tenant user account via Authvane for application <code class="font-mono text-primary font-semibold">{{ appSlug }}</code>.
             </app-card-description>
           </app-card-header>
 

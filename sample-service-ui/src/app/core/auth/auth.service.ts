@@ -63,7 +63,7 @@ export class AuthService {
       password: credentials.password,
     };
 
-    const url = `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/token`;
+    const url = `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/token`;
     return this.http.post<TokenResponse>(url, payload).pipe(
       tap((res) => {
         this.saveTokens(res.accessToken, res.refreshToken);
@@ -81,7 +81,7 @@ export class AuthService {
       lastName: data.lastName || '',
     };
 
-    const url = `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/register`;
+    const url = `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/register`;
     return this.http.post<void>(url, payload);
   }
 
@@ -98,7 +98,7 @@ export class AuthService {
       refreshToken: storedRefresh,
     };
 
-    const url = `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/token`;
+    const url = `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/token`;
     return this.http.post<TokenResponse>(url, payload).pipe(
       tap((res) => {
         this.saveTokens(res.accessToken, res.refreshToken);
@@ -112,7 +112,7 @@ export class AuthService {
   }
 
   listProviders(): Observable<IdentityProviderSummary[]> {
-    const url = `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/providers`;
+    const url = `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/providers`;
     return this.http.get<IdentityProviderSummary[]>(url, {
       params: { client_id: environment.clientId },
     });
@@ -130,7 +130,7 @@ export class AuthService {
     );
 
     const authorizeUrl = new URL(
-      `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/federated/${encodeURIComponent(providerAlias)}/authorize`
+      `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/federated/${encodeURIComponent(providerAlias)}/authorize`
     );
     authorizeUrl.searchParams.set('client_id', environment.clientId);
     authorizeUrl.searchParams.set('redirect_uri', redirectUri);
@@ -179,7 +179,7 @@ export class AuthService {
       redirectUri: `${window.location.origin}/auth/callback`,
     };
 
-    const url = `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/token`;
+    const url = `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/token`;
     return this.http.post<TokenResponse>(url, payload).pipe(
       tap((res) => {
         this.saveTokens(res.accessToken, res.refreshToken);
@@ -206,7 +206,7 @@ export class AuthService {
 
   logout(): Observable<void> {
     const storedRefresh = this.getStoredRefreshToken();
-    const url = `${environment.uaaBaseUrl}/v1/${environment.appSlug}/auth/logout`;
+    const url = `${environment.authvaneBaseUrl}/v1/${environment.appSlug}/auth/logout`;
     const postLogoutRedirectUri = `${window.location.origin}/login`;
 
     const logout$ = storedRefresh

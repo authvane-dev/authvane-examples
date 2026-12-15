@@ -66,7 +66,7 @@ import { environment } from '../../environments/environment';
 
       <!-- Spartan UI Footer -->
       <footer class="border-t py-4 text-center text-xs text-muted-foreground font-mono bg-card">
-        Authvane IAM &bull; UAA: {{ uaaUrl }} &bull; Sample Service: {{ sampleServiceUrl }}
+        Authvane: {{ authvaneUrl }} &bull; Sample Service: {{ sampleServiceUrl }}
       </footer>
     </div>
   `,
@@ -76,7 +76,7 @@ export class LayoutComponent {
 
   appSlug = environment.appSlug;
   tenantSlug = environment.tenantSlug;
-  uaaUrl = environment.uaaBaseUrl;
+  authvaneUrl = environment.authvaneBaseUrl;
   sampleServiceUrl = environment.sampleServiceBaseUrl;
 
   get user() {

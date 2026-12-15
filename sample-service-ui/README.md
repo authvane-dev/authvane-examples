@@ -60,7 +60,7 @@ Copy `.env.example` to `.env` and set your values there. `npm start` and `npm ru
 | `sampleServiceBaseUrl` | `http://localhost:8081` | URL of the Spring Boot Sample Service |
 | `appSlug` | `acme` | Application slug registered in Authvane |
 | `tenantSlug` | `acme-tenant` | Tenant slug under the application |
-| `clientId` | `invoice-client` | Client ID configured for the application |
+| `clientId` | `your-public-client-id` | Public client ID configured for the application |
 
 ---
 

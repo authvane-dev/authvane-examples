@@ -55,7 +55,7 @@ import { environment } from '../../../../environments/environment';
             </div>
             <app-card-title>Sign in to your account</app-card-title>
             <app-card-description>
-              Authenticating against UAA application <code class="font-mono text-primary font-semibold">{{ appSlug }}</code>
+              Authenticating against Authvane application <code class="font-mono text-primary font-semibold">{{ appSlug }}</code>
             </app-card-description>
           </app-card-header>
 

@@ -6,11 +6,11 @@ const targetDevEnvPath = path.resolve(__dirname, '../src/environments/environmen
 const targetProdEnvPath = path.resolve(__dirname, '../src/environments/environment.ts');
 
 const defaultEnv = {
-  UAA_BASE_URL: 'http://localhost:8080',
+  AUTHVANE_BASE_URL: 'http://localhost:8080',
   SAMPLE_SERVICE_BASE_URL: 'http://localhost:8081',
-  APP_SLUG: 'app-1',
-  TENANT_SLUG: 'tenant-1',
-  CLIENT_ID: 'cl_tgoqglt9mu49xo9mjv8y',
+  APP_SLUG: 'acme',
+  TENANT_SLUG: 'acme-tenant',
+  CLIENT_ID: 'your-public-client-id',
 };
 
 if (fs.existsSync(envPath)) {
@@ -32,11 +32,11 @@ if (fs.existsSync(envPath)) {
 const generateEnvFile = (isProduction) => `// Auto-generated from .env
 export const environment = {
   production: ${isProduction},
-  uaaBaseUrl: '${defaultEnv.UAA_BASE_URL || 'http://localhost:8080'}',
+  authvaneBaseUrl: '${defaultEnv.AUTHVANE_BASE_URL || 'http://localhost:8080'}',
   sampleServiceBaseUrl: '${defaultEnv.SAMPLE_SERVICE_BASE_URL || 'http://localhost:8081'}',
-  appSlug: '${defaultEnv.APP_SLUG || 'app-1'}',
-  tenantSlug: '${defaultEnv.TENANT_SLUG || 'tenant-1'}',
-  clientId: '${defaultEnv.CLIENT_ID || 'cl_tgoqglt9mu49xo9mjv8y'}',
+  appSlug: '${defaultEnv.APP_SLUG || 'acme'}',
+  tenantSlug: '${defaultEnv.TENANT_SLUG || 'acme-tenant'}',
+  clientId: '${defaultEnv.CLIENT_ID || 'your-public-client-id'}',
 };
 `;
 

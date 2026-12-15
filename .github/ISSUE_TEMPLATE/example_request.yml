@@ -1,0 +1,15 @@
+name: Example request
+description: Suggest a new example or an improvement to an existing one.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: integration
+    attributes:
+      label: What should the example show?
+      description: The framework, language or flow you want to integrate with Authvane.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
