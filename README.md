@@ -4,7 +4,7 @@ Sample applications demonstrating how to integrate with [Authvane](https://githu
 
 ## Prerequisites
 
-All examples require a running Authvane server. Follow the [Authvane Quickstart](https://github.com/authvane-dev/authvane#quickstart-with-docker-compose) to start Authvane locally (default: `http://localhost:8080`, Management Console at `http://localhost:4200`).
+All examples require a running Authvane server. Follow the [Authvane Quickstart](https://github.com/authvane-dev/authvane#quick-start) to start Authvane locally (API at `http://localhost:8080`; Management Console at `http://localhost` with the Quick Start, or `http://localhost:4200` in local development).
 
 Before running an example, create the following in the Authvane Management Console:
 
@@ -30,3 +30,13 @@ Before running an example, create the following in the Authvane Management Conso
 
 - [`authvane-dev/authvane`](https://github.com/authvane-dev/authvane) — Authvane server, Management Console, OpenAPI contracts, Docker setup, and documentation.
 - [`authvane-dev/authvane-connector-spring`](https://github.com/authvane-dev/authvane-connector-spring) — Spring Boot starter library used by `spring-boot-sample-service`.
+
+---
+
+## License
+
+The examples are licensed under the [MIT License](LICENSE). Copy and adapt them freely in your own projects.
+
+## Security
+
+Report security issues in Authvane through the [Authvane repository](https://github.com/authvane-dev/authvane/security/advisories/new), not through public issues.
