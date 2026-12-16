@@ -46,6 +46,9 @@ Code, comments, log messages, error messages, commit messages and documentation 
 
 ## Working rules for agents
 
-1. Do not run `git commit`, `git push`, `git tag`, `git stash`, `git reset` or `git checkout`. Leave changes in the working tree for a human to review and commit.
-2. Ask before adding a dependency or a new example.
-3. Before finishing, build every example you changed: `./mvnw -B verify` for the sample service, `npm run build` for the Angular examples.
+1. Before starting, update `development` and create a work branch from it: `git switch development`, `git pull`, then `git switch -c <type>/<short-description>`, where `<type>` is `feat`, `fix`, `docs`, `refactor`, `test` or `chore`.
+2. Commit only on that work branch, with Conventional Commits messages (`feat: ...`, `fix: ...`, `docs: ...`).
+3. Push only that work branch, then open a pull request from it into `development`. Never push to `main` or `development`, and never merge a pull request yourself; a human reviews and merges it.
+4. Never run `git tag`, force-push, `git reset --hard`, or otherwise rewrite the history of a pushed branch.
+5. Ask before adding a dependency or a new example.
+6. Before finishing, build every example you changed: `./mvnw -B verify` for the sample service, `npm run build` for the Angular examples.
