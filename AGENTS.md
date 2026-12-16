@@ -38,6 +38,12 @@ Code, comments, log messages, error messages, commit messages and documentation 
 1. Never commit `.env` files, client secrets, tokens or passwords. Confidential client secrets in examples are always empty placeholders.
 2. Keep security-relevant steps in the examples (PKCE, `state` checks, token validation, permission checks) even when simplifying code; readers copy these examples.
 
+## Branching
+
+1. Never push directly to `main`, under any circumstances.
+2. Do all development on a branch created from `development`.
+3. When the work is done, open a pull request (merge request) from that branch into `development`.
+
 ## Working rules for agents
 
 1. Do not run `git commit`, `git push`, `git tag`, `git stash`, `git reset` or `git checkout`. Leave changes in the working tree for a human to review and commit.
